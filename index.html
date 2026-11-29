@@ -31,6 +31,17 @@
       .as-lightbox span{position:absolute;top:14px;right:20px;color:#f7f3ed;font-size:2rem;cursor:pointer;font-family:sans-serif}
       .hero h1,.panel h2{color:#f7f3ed}
       #root h1,#root h2,#root h3{color:#f7f3ed!important}
+      .as-info{max-width:1120px;margin:0 auto;padding:28px 20px 10px;text-align:center;font-family:"DM Sans",sans-serif;color:#a6a097}
+      .as-info h2{color:#f7f3ed;font-family:"Playfair Display",Georgia,serif;font-size:1.6rem;margin:0 0 18px}
+      .as-info-grid{display:grid;grid-template-columns:1fr;gap:12px;text-align:left}
+      @media(min-width:720px){.as-info-grid{grid-template-columns:1fr 1fr}}
+      .as-info-card{border:1px solid #34312b;background:#1b1a17;border-radius:12px;padding:18px}
+      .as-info-card h3{color:#d3a661;font-size:1rem;margin:0 0 10px;font-family:"DM Sans",sans-serif}
+      .as-info-card p{margin:0 0 8px;color:#f7f3ed}
+      .as-info-card p span{color:#a6a097}
+      .as-info-card a.as-directions{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d3a661;background:transparent;color:#d3a661;border-radius:10px;padding:11px 16px;text-decoration:none;font-weight:700;margin-top:6px}
+      .as-info-card a.as-directions:hover{background:#d3a661;color:#11110f}
+      .as-info-card iframe{width:100%;height:220px;border:0;border-radius:8px;display:block}
       @media (max-width:520px){.as-wa-float{width:50px;height:50px;right:14px;bottom:14px}.as-contact-links a{padding:12px 8px;font-size:.88rem}}
     </style>
   </head>
@@ -45,6 +56,22 @@
         <img src="./galeria-corte-3.jpg" alt="Corte degradado trasero" loading="lazy" />
         <img src="./galeria-corte-4.jpg" alt="Corte con degradado y barba" loading="lazy" />
         <img src="./galeria-barba-1.jpg" alt="Barba perfilada" loading="lazy" />
+      </div>
+    </div>
+    <div class="as-info">
+      <h2>Horario y ubicación</h2>
+      <div class="as-info-grid">
+        <div class="as-info-card">
+          <h3>Horario</h3>
+          <p>Lunes a sábado<br /><span>10:00 a. m. – 8:00 p. m.</span></p>
+          <p>Domingo<br /><span>Cerrado</span></p>
+          <h3 style="margin-top:16px">Dirección</h3>
+          <p>Calle Tlacomulco 157<br /><span>Paseos de Xochimilco, 21353 Mexicali, B. C.</span></p>
+          <a class="as-directions" href="https://maps.app.goo.gl/iTgDDW5dYqsDKLuw7" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+        <div class="as-info-card">
+          <iframe title="Mapa de AS Barbershop" src="https://maps.google.com/maps?q=32.6074105,-115.4729189&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
     </div>
     <div class="as-contact-footer">
