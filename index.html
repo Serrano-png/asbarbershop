@@ -69,8 +69,5 @@
     <script>
       (function(){var lb=document.getElementById('as-lightbox'),im=document.getElementById('as-lightbox-img');document.querySelectorAll('.as-gallery-grid img').forEach(function(p){p.addEventListener('click',function(){im.src=p.src;lb.classList.add('open')})});document.getElementById('as-lightbox-close').addEventListener('click',function(){lb.classList.remove('open')});lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open')})})();
     </script>
-    <script>
-      (function(){var c=document.getElementById('as-collage');function place(){var h=document.querySelector('#root h1');if(!h)return false;var host=h.closest('header')||h.parentElement;host.parentNode.insertBefore(c,host.nextSibling);return true}if(!place()){var n=0,iv=setInterval(function(){if(place()||++n>20)clearInterval(iv)},250)}})();
-    </script>
   </body>
 </html>
