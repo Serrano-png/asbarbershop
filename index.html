@@ -29,10 +29,20 @@
       .as-lightbox.open{display:flex}
       .as-lightbox img{max-width:100%;max-height:88vh;border-radius:12px}
       .as-lightbox span{position:absolute;top:14px;right:20px;color:#f7f3ed;font-size:2rem;cursor:pointer;font-family:sans-serif}
+      .as-collage{display:flex;gap:6px;padding:6px;background:#11110f;border-bottom:2px solid #d3a661;overflow-x:auto}
+      .as-collage img{flex:1 0 150px;height:170px;object-fit:cover;border-radius:8px;display:block}
+      @media(max-width:520px){.as-collage img{flex-basis:130px;height:130px}}
       @media (max-width:520px){.as-wa-float{width:50px;height:50px;right:14px;bottom:14px}.as-contact-links a{padding:12px 8px;font-size:.88rem}}
     </style>
   </head>
   <body>
+    <div class="as-collage" id="as-collage">
+      <img src="./galeria-corte-1.jpg" alt="Corte con degradado y barba" loading="lazy" />
+      <img src="./galeria-corte-2.jpg" alt="Corte degradado" loading="lazy" />
+      <img src="./galeria-corte-3.jpg" alt="Corte degradado trasero" loading="lazy" />
+      <img src="./galeria-corte-4.jpg" alt="Corte con degradado y barba" loading="lazy" />
+      <img src="./galeria-barba-1.jpg" alt="Barba perfilada" loading="lazy" />
+    </div>
     <div id="root"></div>
     <div class="as-gallery">
       <h2>Nuestros cortes</h2>
@@ -58,6 +68,9 @@
     <div class="as-lightbox" id="as-lightbox"><span id="as-lightbox-close">&times;</span><img id="as-lightbox-img" alt="Corte de AS Barbershop" /></div>
     <script>
       (function(){var lb=document.getElementById('as-lightbox'),im=document.getElementById('as-lightbox-img');document.querySelectorAll('.as-gallery-grid img').forEach(function(p){p.addEventListener('click',function(){im.src=p.src;lb.classList.add('open')})});document.getElementById('as-lightbox-close').addEventListener('click',function(){lb.classList.remove('open')});lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open')})})();
+    </script>
+    <script>
+      (function(){var c=document.getElementById('as-collage');function place(){var h=document.querySelector('#root h1');if(!h)return false;var host=h.closest('header')||h.parentElement;host.parentNode.insertBefore(c,host.nextSibling);return true}if(!place()){var n=0,iv=setInterval(function(){if(place()||++n>20)clearInterval(iv)},250)}})();
     </script>
   </body>
 </html>
