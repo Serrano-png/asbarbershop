@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="./barber-icon.jpg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuestros cortes — ASbarber_shop</title>
+    <meta name="apple-mobile-web-app-title" content="ASbarber_shop" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <style>
+      *{box-sizing:border-box}
+      body{margin:0;background:#11110f;color:#f7f3ed;font-family:"DM Sans",sans-serif}
+      .as-cortes{max-width:1120px;margin:0 auto;padding:20px 20px 46px}
+      .as-back{display:inline-block;color:#a6a097;text-decoration:none;font-weight:700;margin-bottom:8px}
+      .as-back:hover{color:#d3a661}
+      h1{font-family:"Playfair Display",Georgia,serif;font-size:1.8rem;margin:0 0 6px}
+      .as-sub{color:#a6a097;margin:0 0 20px}
+      .as-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+      .as-chips button{border:1px solid #d3a661;background:transparent;color:#d3a661;border-radius:999px;padding:10px 18px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+      .as-chips button:hover{background:#d3a661;color:#11110f}
+      .as-chips button.active{background:#d3a661;color:#11110f}
+      .as-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+      @media(min-width:720px){.as-grid{grid-template-columns:repeat(4,1fr)}}
+      .as-card{border:1px solid #34312b;background:#1b1a17;border-radius:12px;overflow:hidden}
+      .as-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;cursor:pointer}
+      .as-card p{margin:0;padding:10px 12px 4px;font-weight:700;font-size:.95rem}
+      .as-card a{display:block;margin:8px 12px 12px;text-align:center;border:1px solid #d3a661;color:#d3a661;border-radius:10px;padding:10px;text-decoration:none;font-weight:700;font-size:.92rem}
+      .as-card a:hover{background:#d3a661;color:#11110f}
+      .as-card.hidden{display:none}
+      .as-lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px}
+      .as-lightbox.open{display:flex}
+      .as-lightbox img{max-width:100%;max-height:88vh;border-radius:12px}
+      .as-lightbox span{position:absolute;top:14px;right:20px;color:#f7f3ed;font-size:2rem;cursor:pointer;font-family:sans-serif}
+    </style>
+  </head>
+  <body>
+    <div class="as-cortes">
+      <a class="as-back" href="./">← Volver a AS Barbershop</a>
+      <h1>Nuestros cortes</h1>
+      <p class="as-sub">Trabajos reales de la barbería. Elige un estilo y agenda tu cita.</p>
+      <div class="as-chips" id="as-chips">
+        <button data-estilo="todos" class="active">Todos</button>
+        <button data-estilo="degradado">Degradado</button>
+        <button data-estilo="peinado">Peinado hacia atrás</button>
+        <button data-estilo="fleco">Fleco</button>
+        <button data-estilo="barba">Con barba</button>
+      </div>
+      <div class="as-grid" id="as-grid">
+        <div class="as-card" data-tags="degradado barba"><img src="./galeria-corte-1.jpg" alt="Corte con degradado y barba" loading="lazy" /><p>Degradado con barba</p><a href="./#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="degradado"><img src="./galeria-corte-2.jpg" alt="Corte degradado" loading="lazy" /><p>Degradado</p><a href="./#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="degradado"><img src="./galeria-corte-3.jpg" alt="Corte degradado trasero" loading="lazy" /><p>Degradado</p><a href="./#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="degradado barba"><img src="./galeria-corte-4.jpg" alt="Corte con degradado y barba" loading="lazy" /><p>Degradado con barba</p><a href="./#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="barba"><img src="./galeria-barba-1.jpg" alt="Barba perfilada" loading="lazy" /><p>Barba perfilada</p><a href="./#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="degradado"><img src="./galeria-corte-5.jpg" alt="Corte degradado de perfil" loading="lazy" /><p>Degradado de perfil</p><a href="./#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="peinado"><img src="./galeria-corte-6.jpg" alt="Corte peinado hacia atrás" loading="lazy" /><p>Peinado hacia atrás</p><a href="./#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="fleco barba"><img src="./galeria-corte-7.jpg" alt="Corte con fleco y barba" loading="lazy" /><p>Fleco con barba</p><a href="./#agenda">Quiero este corte</a></div>
+      </div>
+    </div>
+    <div class="as-lightbox" id="as-lightbox"><span id="as-lightbox-close">&times;</span><img id="as-lightbox-img" alt="Corte de AS Barbershop" /></div>
+    <script>
+      (function(){
+        var chips=document.querySelectorAll('#as-chips button'),cards=document.querySelectorAll('.as-card');
+        function filtrar(e){chips.forEach(function(c){c.classList.toggle('active',c.dataset.estilo===e)});cards.forEach(function(card){card.classList.toggle('hidden',e!=='todos'&&card.dataset.tags.indexOf(e)===-1)})}
+        chips.forEach(function(c){c.addEventListener('click',function(){filtrar(c.dataset.estilo)})});
+        var q=new URLSearchParams(location.search).get('estilo');if(q&&['degradado','peinado','fleco','barba'].indexOf(q)>-1)filtrar(q);
+        var lb=document.getElementById('as-lightbox'),im=document.getElementById('as-lightbox-img');
+        document.querySelectorAll('.as-grid img').forEach(function(p){p.addEventListener('click',function(){im.src=p.src;lb.classList.add('open')})});
+        document.getElementById('as-lightbox-close').addEventListener('click',function(){lb.classList.remove('open')});
+        lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open')});
+      })();
+    </script>
+  </body>
+</html>
