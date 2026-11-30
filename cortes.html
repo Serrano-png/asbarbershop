@@ -41,20 +41,20 @@
       <p class="as-sub">Trabajos reales de la barbería. Elige un estilo y agenda tu cita.</p>
       <div class="as-chips" id="as-chips">
         <button data-estilo="todos" class="active">Todos</button>
-        <button data-estilo="degradado">Degradado</button>
+        <button data-estilo="desvanecido">Desvanecido</button>
         <button data-estilo="peinado">Clásico en capas</button>
         <button data-estilo="fleco">Fleco</button>
         <button data-estilo="barba">Con barba</button>
       </div>
       <div class="as-grid" id="as-grid">
-        <div class="as-card" data-tags="degradado barba"><img src="./galeria-corte-1.jpg" alt="Corte con degradado y barba" loading="lazy" /><p>Degradado con barba</p><a href="./#agenda">Quiero este corte</a></div>
-        <div class="as-card" data-tags="degradado"><img src="./galeria-corte-2.jpg" alt="Corte degradado" loading="lazy" /><p>Degradado</p><a href="./#agenda">Quiero este corte</a></div>
-        <div class="as-card" data-tags="degradado"><img src="./galeria-corte-3.jpg" alt="Corte degradado trasero" loading="lazy" /><p>Degradado</p><a href="./#agenda">Quiero este corte</a></div>
-        <div class="as-card" data-tags="degradado barba"><img src="./galeria-corte-4.jpg" alt="Corte con degradado y barba" loading="lazy" /><p>Degradado con barba</p><a href="./#agenda">Quiero este corte</a></div>
-        <div class="as-card" data-tags="barba"><img src="./galeria-barba-1.jpg" alt="Barba italiana" loading="lazy" /><p>Barba italiana</p><a href="./#agenda">Quiero este corte</a></div>
-        <div class="as-card" data-tags="degradado"><img src="./galeria-corte-5.jpg" alt="Corte degradado de perfil" loading="lazy" /><p>Degradado de perfil</p><a href="./#agenda">Quiero este corte</a></div>
-        <div class="as-card" data-tags="peinado"><img src="./galeria-corte-6.jpg" alt="Clásico en capas" loading="lazy" /><p>Clásico en capas</p><a href="./#agenda">Quiero este corte</a></div>
-        <div class="as-card" data-tags="fleco barba"><img src="./galeria-corte-7.jpg" alt="Corte con fleco y barba" loading="lazy" /><p>Fleco con barba</p><a href="./#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="desvanecido barba"><img src="./galeria-corte-1.jpg" alt="Corte con desvanecido y barba" loading="lazy" /><p>Desvanecido con barba</p><a href="./?estilo=Desvanecido%20con%20barba&foto=galeria-corte-1.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="desvanecido"><img src="./galeria-corte-2.jpg" alt="Corte desvanecido" loading="lazy" /><p>Desvanecido</p><a href="./?estilo=Desvanecido&foto=galeria-corte-2.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="desvanecido"><img src="./galeria-corte-3.jpg" alt="Corte desvanecido trasero" loading="lazy" /><p>Desvanecido</p><a href="./?estilo=Desvanecido&foto=galeria-corte-3.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="desvanecido barba"><img src="./galeria-corte-4.jpg" alt="Corte con desvanecido y barba" loading="lazy" /><p>Desvanecido con barba</p><a href="./?estilo=Desvanecido%20con%20barba&foto=galeria-corte-4.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="barba"><img src="./galeria-barba-1.jpg" alt="Barba italiana" loading="lazy" /><p>Barba italiana</p><a href="./?estilo=Barba%20italiana&foto=galeria-barba-1.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="desvanecido"><img src="./galeria-corte-5.jpg" alt="Corte desvanecido de perfil" loading="lazy" /><p>Desvanecido de perfil</p><a href="./?estilo=Desvanecido%20de%20perfil&foto=galeria-corte-5.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="peinado"><img src="./galeria-corte-6.jpg" alt="Clásico en capas" loading="lazy" /><p>Clásico en capas</p><a href="./?estilo=Cl%C3%A1sico%20en%20capas&foto=galeria-corte-6.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="fleco barba"><img src="./galeria-corte-7.jpg" alt="Corte con fleco y barba" loading="lazy" /><p>Fleco con barba</p><a href="./?estilo=Fleco%20con%20barba&foto=galeria-corte-7.jpg#agenda">Quiero este corte</a></div>
       </div>
     </div>
     <div class="as-lightbox" id="as-lightbox"><span id="as-lightbox-close">&times;</span><img id="as-lightbox-img" alt="Corte de AS Barbershop" /></div>
@@ -63,7 +63,7 @@
         var chips=document.querySelectorAll('#as-chips button'),cards=document.querySelectorAll('.as-card');
         function filtrar(e){chips.forEach(function(c){c.classList.toggle('active',c.dataset.estilo===e)});cards.forEach(function(card){card.classList.toggle('hidden',e!=='todos'&&card.dataset.tags.indexOf(e)===-1)})}
         chips.forEach(function(c){c.addEventListener('click',function(){filtrar(c.dataset.estilo)})});
-        var q=new URLSearchParams(location.search).get('estilo');if(q&&['degradado','peinado','fleco','barba'].indexOf(q)>-1)filtrar(q);
+        var q=new URLSearchParams(location.search).get('estilo');if(q&&['desvanecido','peinado','fleco','barba'].indexOf(q)>-1)filtrar(q);
         var lb=document.getElementById('as-lightbox'),im=document.getElementById('as-lightbox-img');
         document.querySelectorAll('.as-grid img').forEach(function(p){p.addEventListener('click',function(){im.src=p.src;lb.classList.add('open')})});
         document.getElementById('as-lightbox-close').addEventListener('click',function(){lb.classList.remove('open')});
