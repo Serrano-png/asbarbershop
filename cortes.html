@@ -43,7 +43,7 @@
         <button data-estilo="todos" class="active">Todos</button>
         <button data-estilo="desvanecido">Desvanecido</button>
         <button data-estilo="peinado">Clásico en capas</button>
-        <button data-estilo="fleco">Fleco</button>
+        <button data-estilo="taper">Taper</button>
         <button data-estilo="barba">Con barba</button>
       </div>
       <div class="as-grid" id="as-grid">
@@ -54,7 +54,10 @@
         <div class="as-card" data-tags="barba"><img src="./galeria-barba-1.jpg" alt="Barba italiana" loading="lazy" /><p>Barba italiana</p><a href="./?estilo=Barba%20italiana&foto=galeria-barba-1.jpg#agenda">Quiero este corte</a></div>
         <div class="as-card" data-tags="desvanecido"><img src="./galeria-corte-5.jpg" alt="Corte desvanecido de perfil" loading="lazy" /><p>Desvanecido de perfil</p><a href="./?estilo=Desvanecido%20de%20perfil&foto=galeria-corte-5.jpg#agenda">Quiero este corte</a></div>
         <div class="as-card" data-tags="peinado"><img src="./galeria-corte-6.jpg" alt="Clásico en capas" loading="lazy" /><p>Clásico en capas</p><a href="./?estilo=Cl%C3%A1sico%20en%20capas&foto=galeria-corte-6.jpg#agenda">Quiero este corte</a></div>
-        <div class="as-card" data-tags="fleco barba"><img src="./galeria-corte-7.jpg" alt="Corte con fleco y barba" loading="lazy" /><p>Fleco con barba</p><a href="./?estilo=Fleco%20con%20barba&foto=galeria-corte-7.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="taper barba"><img src="./galeria-corte-7.jpg" alt="Corte taper con barba" loading="lazy" /><p>Taper con barba</p><a href="./?estilo=Taper%20con%20barba&foto=galeria-corte-7.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="taper"><img src="./galeria-corte-8.jpg" alt="Corte taper" loading="lazy" /><p>Taper</p><a href="./?estilo=Taper&foto=galeria-corte-8.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="taper"><img src="./galeria-corte-9.jpg" alt="Corte taper" loading="lazy" /><p>Taper</p><a href="./?estilo=Taper&foto=galeria-corte-9.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="taper"><img src="./galeria-corte-10.jpg" alt="Corte taper" loading="lazy" /><p>Taper</p><a href="./?estilo=Taper&foto=galeria-corte-10.jpg#agenda">Quiero este corte</a></div>
       </div>
     </div>
     <div class="as-lightbox" id="as-lightbox"><span id="as-lightbox-close">&times;</span><img id="as-lightbox-img" alt="Corte de AS Barbershop" /></div>
@@ -63,7 +66,7 @@
         var chips=document.querySelectorAll('#as-chips button'),cards=document.querySelectorAll('.as-card');
         function filtrar(e){chips.forEach(function(c){c.classList.toggle('active',c.dataset.estilo===e)});cards.forEach(function(card){card.classList.toggle('hidden',e!=='todos'&&card.dataset.tags.indexOf(e)===-1)})}
         chips.forEach(function(c){c.addEventListener('click',function(){filtrar(c.dataset.estilo)})});
-        var q=new URLSearchParams(location.search).get('estilo');if(q&&['desvanecido','peinado','fleco','barba'].indexOf(q)>-1)filtrar(q);
+        var q=new URLSearchParams(location.search).get('estilo');if(q&&['desvanecido','peinado','taper','barba'].indexOf(q)>-1)filtrar(q);
         var lb=document.getElementById('as-lightbox'),im=document.getElementById('as-lightbox-img');
         document.querySelectorAll('.as-grid img').forEach(function(p){p.addEventListener('click',function(){im.src=p.src;lb.classList.add('open')})});
         document.getElementById('as-lightbox-close').addEventListener('click',function(){lb.classList.remove('open')});
