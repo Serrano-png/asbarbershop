@@ -41,9 +41,10 @@
       <p class="as-sub">Trabajos reales de la barbería. Elige un estilo y agenda tu cita.</p>
       <div class="as-chips" id="as-chips">
         <button data-estilo="todos" class="active">Todos</button>
-        <button data-estilo="taper">Taper</button>
+        <button data-estilo="highfade">High fade</button>
         <button data-estilo="midfade">Mid fade</button>
         <button data-estilo="lowfade">Low fade</button>
+        <button data-estilo="taper">Taper</button>
         <button data-estilo="burstfade">Burst fade</button>
         <button data-estilo="barba">Barba</button>
         <button data-estilo="mohawk">Mohawk</button>
@@ -67,6 +68,11 @@
         <div class="as-card" data-tags="lowfade"><img src="./galeria-corte-15.jpg" alt="Low fade" loading="lazy" /><p>Low fade</p><a href="./?estilo=Low%20fade&foto=galeria-corte-15.jpg#agenda">Quiero este corte</a></div>
         <div class="as-card" data-tags="midfade"><img src="./galeria-corte-16.jpg" alt="Mid fade Comprimido" loading="lazy" /><p>Mid fade "Comprimido"</p><a href="./?estilo=Mid%20fade%20Comprimido&foto=galeria-corte-16.jpg#agenda">Quiero este corte</a></div>
         <div class="as-card" data-tags="lowfade"><img src="./galeria-corte-17.jpg" alt="Low fade" loading="lazy" /><p>Low fade</p><a href="./?estilo=Low%20fade&foto=galeria-corte-17.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="highfade"><img src="./galeria-corte-18.jpg" alt="High fade" loading="lazy" /><p>High fade</p><a href="./?estilo=High%20fade&foto=galeria-corte-18.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="lowfade"><img src="./galeria-corte-19.jpg" alt="Low fade expandido" loading="lazy" /><p>Low fade expandido</p><a href="./?estilo=Low%20fade%20expandido&foto=galeria-corte-19.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="clasico"><img src="./galeria-corte-20.jpg" alt="Clásico marco ovalado" loading="lazy" /><p>Clásico marco ovalado</p><a href="./?estilo=Cl%C3%A1sico%20marco%20ovalado&foto=galeria-corte-20.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="taper"><img src="./galeria-corte-21.jpg" alt="Taper con media y marco ovalado" loading="lazy" /><p>Taper con media y marco ovalado</p><a href="./?estilo=Taper%20con%20media%20y%20marco%20ovalado&foto=galeria-corte-21.jpg#agenda">Quiero este corte</a></div>
+        <div class="as-card" data-tags="taper"><img src="./galeria-corte-22.jpg" alt="Taper mediano" loading="lazy" /><p>Taper mediano</p><a href="./?estilo=Taper%20mediano&foto=galeria-corte-22.jpg#agenda">Quiero este corte</a></div>
       </div>
     </div>
     <div class="as-lightbox" id="as-lightbox"><span id="as-lightbox-close">&times;</span><img id="as-lightbox-img" alt="Corte de AS Barbershop" /></div>
@@ -75,7 +81,7 @@
         var chips=document.querySelectorAll('#as-chips button'),cards=document.querySelectorAll('.as-card');
         function filtrar(e){chips.forEach(function(c){c.classList.toggle('active',c.dataset.estilo===e)});cards.forEach(function(card){card.classList.toggle('hidden',e!=='todos'&&card.dataset.tags.indexOf(e)===-1)})}
         chips.forEach(function(c){c.addEventListener('click',function(){filtrar(c.dataset.estilo)})});
-        var q=new URLSearchParams(location.search).get('estilo');if(q&&['taper','midfade','lowfade','burstfade','barba','mohawk','clasico'].indexOf(q)>-1)filtrar(q);
+        var q=new URLSearchParams(location.search).get('estilo');if(q&&['highfade','midfade','lowfade','taper','burstfade','barba','mohawk','clasico'].indexOf(q)>-1)filtrar(q);
         var lb=document.getElementById('as-lightbox'),im=document.getElementById('as-lightbox-img');
         document.querySelectorAll('.as-grid img').forEach(function(p){p.addEventListener('click',function(){im.src=p.src;lb.classList.add('open')})});
         document.getElementById('as-lightbox-close').addEventListener('click',function(){lb.classList.remove('open')});
